@@ -2,6 +2,7 @@
 function TodoFilters({ filtro, setFiltro }) {
   return (
     <div className="todo-filters">
+
       <button
         className={filtro === "todas" ? "ativo" : ""}
         onClick={() => setFiltro("todas")}
@@ -22,6 +23,7 @@ function TodoFilters({ filtro, setFiltro }) {
       >
         Concluídas
       </button>
+
     </div>
   );
 }

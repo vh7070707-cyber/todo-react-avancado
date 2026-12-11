@@ -1,22 +1,50 @@
 
+import { useMemo } from "react";
 import { useTarefas } from "../context/TodoContext";
 import TodoItem from "./TodoItem";
+import TodoFilters from "./TodoFilters";
 
-function TodoList() {
+function TodoList({ filtro, setFiltro }) {
   const { tarefas } = useTarefas();
 
+  const tarefasFiltradas = useMemo(() => {
+    if (filtro === "pendentes") {
+      return tarefas.filter(
+        (tarefa) => !tarefa.concluida
+      );
+    }
+
+    if (filtro === "concluidas") {
+      return tarefas.filter(
+        (tarefa) => tarefa.concluida
+      );
+    }
+
+    return tarefas;
+  }, [tarefas, filtro]);
+
   return (
-    <div className="todo-list">
-      {tarefas.length === 0 ? (
+    <section className="todo-list">
+
+      <TodoFilters
+        filtro={filtro}
+        setFiltro={setFiltro}
+      />
+
+      {tarefasFiltradas.length === 0 ? (
         <p className="mensagem-vazia">
-          Nenhuma tarefa cadastrada ainda.
+          Nenhuma tarefa encontrada.
         </p>
       ) : (
-        tarefas.map((tarefa) => (
-          <TodoItem key={tarefa.id} tarefa={tarefa} />
+        tarefasFiltradas.map((tarefa) => (
+          <TodoItem
+            key={tarefa.id}
+            tarefa={tarefa}
+          />
         ))
       )}
-    </div>
+
+    </section>
   );
 }
 
