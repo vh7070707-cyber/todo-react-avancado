@@ -41,8 +41,7 @@ src/
 1. Clone este repositório:
 
 ```bash
-git clone https://github.com/vh7070707-cyber/TodoFlowListaDeTarefas.git
-```
+git clone https://github.com/vh7070707-cyber/todo-react-avancado.git
 
 2. Entre na pasta:
 
